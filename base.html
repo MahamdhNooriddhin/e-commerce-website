@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}NovaCart{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Put ALL shared CSS here (navbar, body, footer, buttons, etc).
+           You can copy the styles from your current index.html, cart.html, and checkout.html into this file. */
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #1d4ed8 0, #020617 40%, #020617 100%);
+            color: #e5e7eb;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(to right, rgba(15,23,42,0.90), rgba(15,23,42,0.75));
+            border-bottom: 1px solid rgba(148,163,184,0.3);
+        }
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.8rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 0.9rem;
+            background: radial-gradient(circle at 30% 20%, #f97316, #ea580c 40%, #4f46e5 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-text span:first-child { font-weight: 600; font-size: 1.05rem; }
+        .brand-text span:last-child { font-size: 0.7rem; color: #9ca3af; }
+
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .nav-link { font-size: 0.85rem; color: #9ca3af; }
+        .nav-link:hover { color: #e5e7eb; }
+
+        .cart-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.35), rgba(15,23,42,0.95));
+            font-size: 0.85rem;
+        }
+        .cart-count {
+            min-width: 1.3rem;
+            height: 1.3rem;
+            border-radius: 999px;
+            background: #f97316;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .footer {
+            border-top: 1px solid rgba(148,163,184,0.35);
+            padding: 1.2rem 1.25rem 1.6rem 1.25rem;
+            color: #6b7280;
+            font-size: 0.78rem;
+            margin-top: 2rem;
+        }
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* Page-specific extra CSS */
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="brand-icon">🛒</div>
+            <div class="brand-text">
+                <span>NovaCart</span>
+                <span>Daily deals, real-time</span>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <a href="{{ url_for('index') }}#products" class="nav-link">Shop</a>
+            <a href="{{ url_for('cart') }}" class="cart-pill">
+                <span>🧺 Cart</span>
+                <span class="cart-count">{{ cart_count or 0 }}</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© {{ current_year or 2025 }} NovaCart. All rights reserved.</span>
+        <span>Built with Flask &amp; Jinja templates.</span>
+    </div>
+</footer>
+
+</body>
+</html>

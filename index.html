@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}Store · NovaCart{% endblock %}
+
+{% block extra_css %}
+.hero { max-width: 1120px; margin: 1.8rem auto 1.4rem auto; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2.1fr); gap: 2.2rem; align-items: center; }
+.hero-copy h1 { font-size: clamp(2.2rem, 3vw + 1.2rem, 2.8rem); line-height: 1.15; margin-bottom: 0.9rem; }
+.hero-copy h1 span { background: linear-gradient(to right, #f97316, #facc15); -webkit-background-clip: text; color: transparent; }
+.hero-copy p { font-size: 0.95rem; color: var(--muted); max-width: 30rem; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0; }
+.badge { font-size: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4); background: rgba(15,23,42,0.8); display: inline-flex; align-items: center; gap: 0.35rem; }
+.badge-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); box-shadow: 0 0 10px rgba(34,197,94,0.6); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.7rem; }
+.btn-primary { padding: 0.7rem 1.4rem; border-radius: 999px; border: none; font-size: 0.9rem; font-weight: 500; background: linear-gradient(to right, var(--primary), var(--primary-dark)); color: white; cursor: pointer; box-shadow: 0 12px 26px rgba(79,70,229,0.45); transition: all 0.18s ease-out; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 30px rgba(79,70,229,0.6); }
+.btn-ghost { padding: 0.7rem 1.2rem; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4); font-size: 0.85rem; color: var(--muted); background: rgba(15,23,42,0.85); cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.18s ease-out; }
+.btn-ghost:hover { border-color: rgba(209,213,219,0.8); color: #e5e7eb; transform: translateY(-1px); }
+.hero-meta { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: 0.75rem; color: var(--muted); }
+.hero-metric span:first-child { font-size: 1rem; font-weight: 600; color: #e5e7eb; }
+
+.hero-visual { position: relative; }
+.hero-card { background: radial-gradient(circle at top left, #1f2937, #020617); border-radius: 1.4rem; padding: 1.3rem 1.2rem 1.1rem 1.2rem; border: 1px solid rgba(148,163,184,0.35); box-shadow: 0 18px 50px rgba(15,23,42,0.9); }
+.hero-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+.hero-card-title { font-size: 0.85rem; font-weight: 500; }
+.hero-chip { font-size: 0.7rem; padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4); color: var(--muted); }
+.hero-card-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; font-size: 0.75rem; color: var(--muted); }
+.hero-pill { font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: rgba(22,163,74,0.12); color: #4ade80; }
+.hero-mini-list { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.75rem; }
+.hero-mini-item { display: flex; justify-content: space-between; }
+.hero-highlight { position: absolute; right: -16px; bottom: -18px; padding: 0.7rem 0.9rem; border-radius: 1rem; background: radial-gradient(circle at top, rgba(250,204,21,0.7), rgba(37,99,235,0.85)); color: #0f172a; font-size: 0.75rem; font-weight: 600; box-shadow: 0 16px 35px rgba(0,0,0,0.7); }
+
+.products-section { max-width: 1120px; margin: 0 auto 2.5rem auto; padding: 0 1.25rem; }
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.2rem; }
+.section-title { font-size: 1.15rem; font-weight: 500; }
+.section-subtitle { font-size: 0.8rem; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; }
+.filter-pill { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid rgba(148,163,184,0.35); color: var(--muted); cursor: pointer; background: rgba(15,23,42,0.85); transition: all 0.15s ease-out; }
+.filter-pill.active, .filter-pill:hover { border-color: rgba(129,140,248,0.95); color: #e5e7eb; }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.1rem; }
+.product-card { position: relative; background: radial-gradient(circle at top left, #111827, #020617); border-radius: 1rem; padding: 0.9rem; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(15,23,42,0.9); display: flex; flex-direction: column; gap: 0.55rem; transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out; }
+.product-card:hover { transform: translateY(-4px); border-color: rgba(129,140,248,0.95); box-shadow: 0 20px 50px rgba(30,64,175,0.85); }
+.product-badge { position: absolute; top: 0.7rem; left: 0.8rem; font-size: 0.65rem; background: rgba(34,197,94,0.16); color: #86efac; padding: 0.2rem 0.5rem; border-radius: 999px; }
+.product-image { width: 100%; aspect-ratio: 4 / 3; border-radius: 0.7rem; background: radial-gradient(circle at top, rgba(148,163,184,0.25), rgba(15,23,42,0.95)); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+.product-title { font-size: 0.9rem; font-weight: 500; margin-top: 0.2rem; }
+.product-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.78rem; color: var(--muted); }
+.product-price { font-size: 0.95rem; font-weight: 600; color: #fbbf24; }
+.price-currency { font-size: 0.75rem; opacity: 0.9; margin-right: 2px; }
+.product-rating { display: inline-flex; align-items: center; gap: 0.2rem; }
+.product-rating span:first-child { color: #facc15; }
+.product-actions { margin-top: 0.35rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.add-btn { flex: 1; padding: 0.45rem 0.7rem; border-radius: 999px; border: none; font-size: 0.8rem; font-weight: 500; cursor: pointer; background: linear-gradient(to right, var(--primary), var(--primary-dark)); color: white; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; transition: all 0.15s ease-out; }
+.add-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.wishlist-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.6); background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer; transition: all 0.15s; }
+.wishlist-btn:hover { border-color: #f97316; color: #fed7aa; background: rgba(17,24,39,0.85); }
+.empty-state { text-align: center; padding: 2.5rem 1rem 3rem 1rem; color: var(--muted); }
+.empty-state h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.empty-state p { font-size: 0.85rem; margin-bottom: 1rem; }
+
+@media (max-width: 768px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+    .hero-visual { order: -1; }
+    .hero-highlight { right: 6px; bottom: -12px; }
+}
+@media (max-width: 480px) {
+    .product-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+}
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-copy">
+        <h1>
+            Upgrade your cart with <span>live deals</span>.
+        </h1>
+        <p>
+            Browse curated products with up‑to‑date pricing, low stock alerts, and fast checkout.
+            Perfect for building a real-time shopping experience.
+        </p>
+
+        <div class="hero-badges">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Live inventory sync
+            </div>
+            <div class="badge">
+                ⚡ Instant add-to-cart
+            </div>
+            <div class="badge">
+                🔐 Secure checkout ready
+            </div>
+        </div>
+
+        <div class="hero-actions">
+            <a href="#products">
+                <button class="btn-primary">
+                    Start shopping now →
+                </button>
+            </a>
+            <a href="{{ url_for('cart') }}">
+                <button class="btn-ghost">
+                    View cart ({{ cart_count or 0 }})
+                </button>
+            </a>
+        </div>
+
+        <div class="hero-meta">
+            <div class="hero-metric">
+                <span>{{ products|length }}</span>
+                <span>Products live right now</span>
+            </div>
+            <div class="hero-metric">
+                <span>24/7</span>
+                <span>Auto price refresh</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <div class="hero-card-title">Real-time cart snapshot</div>
+                <div class="hero-chip">Live • {{ cart_count or 0 }} items</div>
+            </div>
+            <div class="hero-card-row">
+                <span>Subtotal</span>
+                <span>₹{{ cart_total or "0.00" }}</span>
+            </div>
+            <div class="hero-card-row">
+                <span>Delivery estimate</span>
+                <span class="hero-pill">Today · 30–45 mins</span>
+            </div>
+            <div class="hero-mini-list">
+                <div class="hero-mini-item">
+                    <span>Bestseller refresh</span>
+                    <span>Every 45 seconds</span>
+                </div>
+                <div class="hero-mini-item">
+                    <span>Stock alerts</span>
+                    <span>Enabled</span>
+                </div>
+                <div class="hero-mini-item">
+                    <span>Secure payments</span>
+                    <span>Ready to connect</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-highlight">
+            +18% higher conversion with real-time updates
+        </div>
+    </div>
+</section>
+
+<main class="products-section" id="products">
+    {% if products %}
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Today’s picks for you</h2>
+            <p class="section-subtitle">
+                Updated from your product catalog. Plug this into your backend and go live.
+            </p>
+        </div>
+        <div class="filters">
+            <button class="filter-pill active">All</button>
+            <button class="filter-pill">Trending</button>
+            <button class="filter-pill">New</button>
+            <button class="filter-pill">Under ₹999</button>
+        </div>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <div class="product-badge">
+                {% if product.is_new %}
+                    New
+                {% elif product.is_hot %}
+                    Hot today
+                {% else %}
+                    In stock
+                {% endif %}
+            </div>
+
+            <div class="product-image">
+                {% if product.image_emoji %}
+                    {{ product.image_emoji }}
+                {% else %}
+                    📦
+                {% endif %}
+            </div>
+
+            <h3 class="product-title">
+                {{ product.name }}
+            </h3>
+
+            <div class="product-meta">
+                <div class="product-price">
+                    <span class="price-currency">₹</span>{{ "%.2f"|format(product.price) }}
+                </div>
+                <div class="product-rating">
+                    <span>★</span>
+                    <span>{{ product.rating or "4.8" }}</span>
+                    <span>({{ product.reviews or 120 }})</span>
+                </div>
+            </div>
+
+            <div class="product-actions">
+                <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+                    <button type="submit" class="add-btn">
+                        <span>+ Add to cart</span>
+                    </button>
+                </form>
+                <button type="button" class="wishlist-btn" aria-label="Add to wishlist">
+                    ♥
+                </button>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No products yet</h2>
+        <p>Connect your database or API and pass a products list to this template.</p>
+        <a href="{{ url_for('index') }}" class="btn-ghost">
+            Go back home
+        </a>
+    </div>
+    {% endif %}
+</main>
+
+{% endblock %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Smooth scroll to products when clicking "Shop" or main CTA
+    const productSection = document.getElementById("products");
+    document.querySelectorAll('a[href="#products"]').forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (productSection) {
+                productSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
+
+    // Add-to-cart button micro-interactions (no backend change)
+    const cartCountBadges = document.querySelectorAll(".cart-count");
+
+    function getCurrentCartCount() {
+        // Read current count from badge text; fallback to 0 if invalid
+        const val = cartCountBadges[0]?.textContent?.trim() || "0";
+        const n = parseInt(val, 10);
+        return isNaN(n) ? 0 : n;
+    }
+
+    function setCartCount(newValue) {
+        cartCountBadges.forEach(badge => {
+            badge.textContent = newValue;
+        });
+    }
+
+    const addButtons = document.querySelectorAll("form[action^=\"/add_to_cart\"] button");
+
+    addButtons.forEach(btn => {
+        btn.addEventListener("click", function () {
+            const originalText = btn.textContent.trim();
+            btn.disabled = true;
+            btn.textContent = "Adding...";
+            btn.classList.add("is-loading");
+
+            // Optimistic UI: bump count immediately (Flask will send real value on reload)
+            const currentCount = getCurrentCartCount();
+            setCartCount(currentCount + 1);
+
+            // Restore button text shortly after the request is sent
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                btn.classList.remove("is-loading");
+            }, 600);
+        });
+    });
+});
+</script>

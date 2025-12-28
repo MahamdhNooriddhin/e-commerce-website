@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title or "Order Confirmed · NovaCart" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --accent: #f97316;
+            --bg: #020617;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #1f2937;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #1d4ed8 0, #020617 40%, #020617 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(to right, rgba(15,23,42,0.90), rgba(15,23,42,0.75));
+            border-bottom: 1px solid rgba(148,163,184,0.3);
+        }
+
+        .nav-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0.8rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 0.9rem;
+            background: radial-gradient(circle at 30% 20%, #f97316, #ea580c 40%, #4f46e5 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 0 18px rgba(249,115,22,0.45);
+        }
+
+        .brand-text span:first-child {
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            font-size: 1rem;
+        }
+
+        .brand-text span:last-child {
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        .nav-actions {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .nav-link:hover {
+            color: #e5e7eb;
+        }
+
+        /* Main */
+        .page {
+            max-width: 720px;
+            margin: 2.4rem auto 2.8rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, #111827, #020617);
+            border-radius: 1.4rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px rgba(15,23,42,0.9);
+            padding: 1.8rem 1.6rem 1.5rem 1.6rem;
+            text-align: center;
+        }
+
+        .icon-wrap {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 0.9rem auto;
+            border-radius: 999px;
+            background: radial-gradient(circle at top, rgba(34,197,94,0.1), rgba(22,163,74,0.08));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(74,222,128,0.7);
+            box-shadow: 0 0 24px rgba(34,197,94,0.6);
+        }
+
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: linear-gradient(to bottom right, #22c55e, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #022c22;
+        }
+
+        .card h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .order-meta {
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.1rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .meta-block {
+            min-width: 120px;
+        }
+
+        .meta-label {
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.68rem;
+            color: #6b7280;
+        }
+
+        .meta-value {
+            margin-top: 0.2rem;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        .divider {
+            margin: 1.3rem auto 0.9rem auto;
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(to right, transparent, rgba(55,65,81,0.9), transparent);
+        }
+
+        .summary {
+            font-size: 0.85rem;
+            text-align: left;
+            margin-top: 0.4rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.1rem 0;
+        }
+
+        .summary-row.total {
+            margin-top: 0.3rem;
+            padding-top: 0.3rem;
+            border-top: 1px dashed rgba(75,85,99,0.9);
+            font-weight: 600;
+        }
+
+        .summary-row.total span:last-child {
+            color: #fbbf24;
+        }
+
+        .actions {
+            margin-top: 1.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 0.65rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 12px 26px rgba(79,70,229,0.45);
+            transition: all 0.18s ease-out;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 30px rgba(79,70,229,0.6);
+        }
+
+        .btn-secondary {
+            padding: 0.65rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+            font-size: 0.85rem;
+            color: var(--muted);
+            background: rgba(15,23,42,0.85);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(209,213,219,0.8);
+            color: #e5e7eb;
+        }
+
+        .help-text {
+            margin-top: 0.9rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .help-text a {
+            color: #93c5fd;
+        }
+
+        .help-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(148,163,184,0.35);
+            padding: 1rem 1.25rem 1.6rem 1.25rem;
+            color: #6b7280;
+            font-size: 0.78rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding-inline: 1.2rem;
+            }
+
+            .order-meta {
+                justify-content: flex-start;
+            }
+
+            .summary {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="/" class="brand">
+            <div class="brand-icon">🛒</div>
+            <div class="brand-text">
+                <span>NovaCart</span>
+                <span>Thank you for your order</span>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <a href="/" class="nav-link">Back to home</a>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <section class="card">
+        <div class="icon-wrap">
+            <div class="check-icon">✓</div>
+        </div>
+
+        <h1>Order placed successfully</h1>
+        <p>
+            Thank you for shopping with us.
+            Your order is now being processed and you will receive an email with the details shortly.
+        </p>
+
+        <div class="order-meta">
+            <div class="meta-block">
+                <div class="meta-label">Order ID</div>
+                <div class="meta-value">
+                    {{ order_id or "NC-" ~ (order_number or "2025-0001") }}
+                </div>
+            </div>
+            <div class="meta-block">
+                <div class="meta-label">Placed on</div>
+                <div class="meta-value">
+                    {{ order_date or current_date or "Just now" }}
+                </div>
+            </div>
+            <div class="meta-block">
+                <div class="meta-label">Total paid</div>
+                <div class="meta-value">
+                    ₹{{ "%.2f"|format(order_total or 0) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="summary">
+            <div class="summary-row">
+                <span>Payment status</span>
+                <span>Paid</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span>{{ eta_text or "Expected in 3–5 business days" }}</span>
+            </div>
+            <div class="summary-row total">
+                <span>Order total</span>
+                <span>₹{{ "%.2f"|format(order_total or 0) }}</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="/orders/{{ order_id or order_number or '' }}">
+                <button class="btn-primary">
+                    View order details →
+                </button>
+            </a>
+            <a href="/">
+                <button class="btn-secondary">
+                    ← Back to home
+                </button>
+            </a>
+        </div>
+
+        <p class="help-text">
+            Need help? Contact our support at
+            <a href="mailto:support@example.com">support@example.com</a>
+            with your order ID.
+        </p>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span>© {{ current_year or 2025 }} NovaCart. All rights reserved.</span>
+        <span>Order confirmation powered by Jinja templates.</span>
+    </div>
+</footer>
+
+</body>
+</html>
